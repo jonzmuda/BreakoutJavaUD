@@ -10,25 +10,10 @@ import java.awt.Rectangle;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
-/**
- * The core of the Breakout game: the game loop, rendering, keyboard input, and
- * all collision / win / lose logic.
- *
- * <p>This panel repaints on a fixed timer. Each tick calls {@link #update()}
- * (game logic) and then repaints the screen. The bricks are stored in a 2D
- * array, just like the alien grid in Space Invaders.</p>
- *
- * <p>Your job is to fill in the game logic in the marked {@code // TODO}
- * sections. The drawing, timer, and input wiring are already done for you.</p>
- *
- * Key Concepts Used: loops, branching, arrays, methods, objects.
- */
 public class Game extends JPanel implements ActionListener, KeyListener {
 
     // ----- Screen / layout constants -----
-    /** Width of the play area in pixels. */
     public static final int WIDTH = 600;
-    /** Height of the play area in pixels. */
     public static final int HEIGHT = 650;
     /** Delay between game-loop ticks in milliseconds (~60 FPS). */
     private static final int TICK_MS = 16;
@@ -68,6 +53,10 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     private boolean gameOver;
     /** True if the player won (all bricks cleared). */
     private boolean won;
+
+    private boolean started = false;
+    private boolean paused = false;
+    private int highScore = 0;
 
     /**
      * Builds the game panel, sets its size, registers keyboard input, and
@@ -119,7 +108,11 @@ public class Game extends JPanel implements ActionListener, KeyListener {
             for (int c = 0; c < COLS; c++) {
                 int bx = GRID_MARGIN_X + c * cellWidth;
                 int by = GRID_MARGIN_Y + r * (Brick.HEIGHT + GAP);
-                bricks[r][c] = new Brick(bx, by, rowPoints[r], rowColors[r]);
+                int hits = 1;
+                if (r < 2) {
+                    hits = 2;
+                }
+                bricks[r][c] = new Brick(bx, by, rowPoints[r], rowColors[r], hits);
             }
         }
     }
@@ -136,7 +129,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
      */
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (!gameOver) {
+        if (!gameOver && started && !paused) {
             update();
         }
         repaint();
@@ -234,8 +227,16 @@ public class Game extends JPanel implements ActionListener, KeyListener {
 
                 if((brick != null) && (!brick.isDestroyed()) ){
                     if(ball.getBounds().intersects(brick.getBounds())) {
-                        brick.setDestroyed(true);
-                        score += brick.getPoints();
+                        brick.hit();
+                        // Award points once, when the brick is destroyed.
+                        if (brick.isDestroyed()) {
+                            score += brick.getPoints();
+                        }
+                        if (ball.getDy() < 0) {
+                            ball.setY(brick.getBounds().y + Brick.HEIGHT);
+                        } else {
+                            ball.setY(brick.getBounds().y - Ball.SIZE);
+                        }
                         ball.bounceY();
                         return;
                     }
@@ -320,6 +321,23 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
+        if(!started){
+            //draw title, + press enter to start
+            g.setColor(Color.WHITE);
+            g.setFont(new Font("Monospaced", Font.BOLD, 18));
+            g.drawString("High Score: " + highScore, 12, 30);
+            g.drawString("Press Enter to Start", 12, 60);
+            return;
+        }
+        if(paused){
+            //draw title, + press enter to start
+            g.setColor(Color.WHITE);
+            g.setFont(new Font("Monospaced", Font.BOLD, 18));
+            g.drawString("High Score: " + highScore, 12, 30);
+            g.drawString("Game Paused. Press P to Resume", 12, 60);
+            return;
+        }
+
 
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLS; c++) {
@@ -382,6 +400,15 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         }
         if (code == KeyEvent.VK_RIGHT || code == KeyEvent.VK_D) {
             rightHeld = true;
+        }
+        if (code == KeyEvent.VK_ENTER) {
+            //enter pressed, start game
+            started = true;
+        }
+
+        if (code == KeyEvent.VK_P) {
+            //pause key pressed, pause game
+            paused = !paused;
         }
     }
 

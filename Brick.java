@@ -30,6 +30,8 @@ public class Brick {
     /** Whether this brick has been destroyed. */
     private boolean destroyed;
 
+    private int hitsRemaining;
+
     /**
      * Creates a brick at the given position with a point value and color.
      *
@@ -38,12 +40,13 @@ public class Brick {
      * @param points points awarded when destroyed
      * @param color  color used to draw the brick
      */
-    public Brick(int x, int y, int points, Color color) {
+    public Brick(int x, int y, int points, Color color, int hitsRemaining) {
         this.x = x;
         this.y = y;
         this.points = points;
         this.color = color;
         this.destroyed = false;
+        this.hitsRemaining = Math.max(1, hitsRemaining);
     }
 
     /**
@@ -71,11 +74,29 @@ public class Brick {
     }
 
     /** @return true if this brick has been destroyed */
-    public boolean isDestroyed() { return destroyed; }
+    public boolean isDestroyed() {
+        return destroyed;
+    }
+
+
+
+    public int getHitsRemaining(){return hitsRemaining;}
 
     /** @param destroyed the new destroyed state */
     public void setDestroyed(boolean destroyed) { this.destroyed = destroyed; }
 
     /** @return the point value of this brick */
     public int getPoints() { return points; }
+
+    public void hit() {
+        if (destroyed) {
+            return;
+        }
+
+        hitsRemaining--;
+        if (hitsRemaining <= 0) {
+            hitsRemaining = 0;
+            destroyed = true;
+        }
+    }
 }
