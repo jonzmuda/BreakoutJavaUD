@@ -5,7 +5,7 @@ CPS 150 - Introduction to Programming
 
 TEAM MEMBERS:
   1. Jon Zmuda - zmudaj1@udayton.edu
-  2. [Name] - [email]
+  2. Will Hughes - hughesw4@udayton.edu
   3. [Name] - [email]
 
 --------------------------------------------
@@ -30,7 +30,7 @@ CONTRIBUTIONS:
   [Name 2]: Implemented Ball class, wall and paddle
             collisions, and increasing difficulty.
 
-  [Name 3]: Implemented brick collisions, win/lose
+  Will : Implemented brick collisions, win/lose
             conditions, HUD, game-over screen, and README.
 
 --------------------------------------------

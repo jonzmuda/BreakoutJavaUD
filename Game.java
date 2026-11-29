@@ -228,6 +228,20 @@ public class Game extends JPanel implements ActionListener, KeyListener {
      */
     private void checkBrickCollisions() {
         // TODO: destroy the first brick the ball hits, score it, and bounce
+        for(int i = 0; i < ROWS; ++i ){
+            for(int j = 0; j < COLS; j++){
+                Brick brick = bricks[i][j];
+
+                if((brick != null) && (!brick.isDestroyed()) ){
+                    if(ball.getBounds().intersects(brick.getBounds())) {
+                        brick.setDestroyed(true);
+                        score += brick.getPoints();
+                        ball.bounceY();
+                        return;
+                    }
+                }
+            }
+        }
     }
 
     // ================================================================
@@ -247,6 +261,17 @@ public class Game extends JPanel implements ActionListener, KeyListener {
      */
     private void checkWinCondition() {
         // TODO: if no live bricks remain, win the game
+        for (int i = 0; i < ROWS; i++) {
+            for (int j = 0; j < COLS; j++) {
+                Brick brick = bricks[i][j];
+
+                if ((brick != null) && (!brick.isDestroyed())) {
+                    return;
+                }
+            }
+        }
+    won = true;
+        endGame();
     }
 
     /**
@@ -262,6 +287,16 @@ public class Game extends JPanel implements ActionListener, KeyListener {
      */
     private void checkLoseCondition() {
         // TODO: lose a life when the ball falls off the bottom; end at 0 lives
+        if(ball.getY() > HEIGHT){
+            lives--;
+
+            if(lives <= 0){
+                won = false;
+                endGame();
+            } else {
+                resetBall();
+            }
+        }
     }
 
     /** Stops the game loop and flags the game as over. */
