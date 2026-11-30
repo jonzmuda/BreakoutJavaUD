@@ -1,13 +1,11 @@
 import javax.swing.JFrame;
 
-/**
- * Entry point for the Breakout final project.
- *
- * <p>This class creates the application window and starts the game. You should
- * not need to modify this file. All of your game logic lives in {@link Game}
- * and the entity classes ({@link Paddle}, {@link Ball}, {@link Brick}).</p>
- *
- * Key Concepts Used: variables, method calls, objects.
+/** Compile / Run
+ javac -d Class Java/*.java
+ java -cp Class Breakout
+
+ Compile AND Run
+ ./Java/Breakout
  */
 public class Breakout {
 

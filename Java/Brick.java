@@ -14,20 +14,16 @@ import java.awt.Rectangle;
  */
 public class Brick {
 
-    /** Width of a brick in pixels. */
     public static final int WIDTH = 58;
-    /** Height of a brick in pixels. */
     public static final int HEIGHT = 20;
 
-    /** Top-left x position of the brick. */
     private final int x;
-    /** Top-left y position of the brick. */
     private final int y;
-    /** Points awarded when this brick is destroyed. */
+
+    //Points for destroyed brick
     private final int points;
-    /** Color used to draw this brick. */
+
     private final Color color;
-    /** Whether this brick has been destroyed. */
     private boolean destroyed;
 
     private int hitsRemaining;

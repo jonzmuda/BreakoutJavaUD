@@ -1,0 +1,67 @@
+============================================
+BREAKOUT - Final Project
+CPS 150 - Introduction to Programming
+============================================
+
+TEAM MEMBERS:
+  1. Jon Zmuda - zmudaj1@udayton.edu
+  2. Will Hughes - hughesw4@udayton.edu
+  3. [Name] - [email]
+
+--------------------------------------------
+ENHANCED FEATURES IMPLEMENTED:
+|**ID**|**Feature**|**Description**|
+|---|---|---|
+To Do
+
+|**E2**|Increasing Difficulty|The ball speeds up as fewer bricks remain, or with each<br>cleared level.|
+|**E3**|Power-Ups|Occasional drops (wider paddle, extra ball, slow ball, extra<br>life)that thepaddle can catch.|
+|**E9**|Multiple Levels|After clearing one brick wall, a new (harder) layout loads<br>instead of endingthegame.|
+Done
+
+|**E1**|Multiple Brick Types|Different rows of bricks have different point values and/or<br>colors.|
+|**E4**|Sound Effects|Basic sound plays on brick hit, paddle bounce, life lost, or<br>game over.|
+|**E5**|Start Screen|A title/start screen is displayed before thegame begins.|
+|**E6**|Pause Functionality|i<br>The player can pause and resume the game with a key<br>press.|
+|**E7**|High Score Persistence|The topscore is saved to a file and loaded on the next run.|
+|**E8**|Multi-Hit Bricks|Some bricks require more than one hit to destroy (e.g., a<br>hardened/armored brick).|
+
+
+--------------------------------------------
+CONTRIBUTIONS:
+
+Jon Zmuda: 
+   1) Keyboard input. Press a, d to move left and right. Press p to pause, r to restart, enter to resume. a, and d to select settings in start menu / pause menu.
+   2) Ball collision with Paddle and wall. Paddle is kept within screen bounds. Ball reverses belocity when it hits wall or paddle
+   3) Sound effects. Added hit SFX and menu SFX.
+   4) Pause / Start Menu. Added menus to the game. The game loop stops updating gameplay
+   5) High score persistence. Loads save file on start. When a new high score is saved, it records it to a fi
+   6) Armored Bricks. Added hitsRemaining private variable. game destroys brick if it has 0 hits remaining using getter function. 
+   7) Started Repo, organized group workload. 
+
+
+Will: 
+   1) Implemented brick collisions
+   2) win/lose conditions 
+   3) HUD
+   4) game-over screen
+   5) README.
+
+
+--------------------------------------------
+KNOWN BUGS:
+  - [Describe any bugs you are aware of but could not fix]
+  - [e.g., "Occasionally the ball can clip the corner of a
+     brick and bounce in an unexpected direction."]
+
+--------------------------------------------
+COMPILATION & RUNNING:
+  1. Compile: javac -d Class Java/*.java
+  2. Run and Compile:     ./Java/Breakout
+
+--------------------------------------------
+REFERENCES:
+  - [List any tutorials, videos, or documentation you used]
+  - [e.g., "Java Swing documentation: docs.oracle.com/..."]
+
+============================================

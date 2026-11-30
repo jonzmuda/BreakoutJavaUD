@@ -16,6 +16,7 @@ javac -d Class Java/*.java
 6) IMPORTANT - Need to be adding Java Docs to each class, each method. 
 
 7) We should all go around and update the code comments, if there are TODOs that are done, you should remove the TODO comment and replace it with an acceptable comment of how the code functions, or a JavaDoc of the method / class. This is a 10% of the grade and are free points. 
+8) Fix bug with save file. needs to store in project dir. 
 
 
 AI Use
