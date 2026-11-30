@@ -7,6 +7,11 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.Rectangle;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
@@ -56,7 +61,11 @@ public class Game extends JPanel implements ActionListener, KeyListener {
 
     private boolean started = false;
     private boolean paused = false;
-    private int highScore = 0;
+    private int highScore;
+    private int difficulty = 1;
+    private int ballSpeed = 3;
+    private int menuSelection = 0;
+    private static final Path HIGH_SCORE_FILE = Path.of(System.getProperty("user.home"), ".breakout-high-score");
 
     /**
      * Builds the game panel, sets its size, registers keyboard input, and
@@ -69,6 +78,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         addKeyListener(this);
 
         score = 0;
+        highScore = loadHighScore();
         lives = 3;
         gameOver = false;
         won = false;
@@ -89,7 +99,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
      * Called at the start and after a life is lost.
      */
     private void resetBall() {
-        ball = new Ball(WIDTH / 2, HEIGHT - 70, 3, -3);
+        ball = new Ball(WIDTH / 2, HEIGHT - 70, ballSpeed, -ballSpeed);
     }
 
     /**
@@ -108,10 +118,8 @@ public class Game extends JPanel implements ActionListener, KeyListener {
             for (int c = 0; c < COLS; c++) {
                 int bx = GRID_MARGIN_X + c * cellWidth;
                 int by = GRID_MARGIN_Y + r * (Brick.HEIGHT + GAP);
-                int hits = 1;
-                if (r < 2) {
-                    hits = 2;
-                }
+                int hits = 1 + difficulty;
+                if (r < 2) hits++;
                 bricks[r][c] = new Brick(bx, by, rowPoints[r], rowColors[r], hits);
             }
         }
@@ -228,6 +236,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                 if((brick != null) && (!brick.isDestroyed()) ){
                     if(ball.getBounds().intersects(brick.getBounds())) {
                         brick.hit();
+                        playSound("hitHurt.wav");
                         // Award points once, when the brick is destroyed.
                         if (brick.isDestroyed()) {
                             score += brick.getPoints();
@@ -290,6 +299,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         // TODO: lose a life when the ball falls off the bottom; end at 0 lives
         if(ball.getY() > HEIGHT){
             lives--;
+            playSound("explosion.wav");
 
             if(lives <= 0){
                 won = false;
@@ -300,12 +310,59 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         }
     }
 
-    /** Stops the game loop and flags the game as over. */
     private void endGame() {
         gameOver = true;
+        if (score > highScore) {
+            highScore = score;
+            saveHighScore();
+        }
         if (timer != null) {
             timer.stop();
         }
+    }
+
+    private void playSound(String filename) {
+        try {
+            Clip clip = AudioSystem.getClip();
+            Path soundPath = Path.of("Java", "sfx", filename);
+            if (!Files.exists(soundPath)) soundPath = Path.of("sfx", filename);
+            clip.open(AudioSystem.getAudioInputStream(soundPath.toFile()));
+            clip.start();
+        } catch (Exception ex) {
+            System.err.println("Could not play sound " + filename + ": " + ex.getMessage());
+        }
+    }
+
+    private int loadHighScore() {
+        try {
+            return Math.max(0, Integer.parseInt(Files.readString(HIGH_SCORE_FILE).trim()));
+        } catch (IOException | NumberFormatException ex) {
+            return 0;
+        }
+    }
+
+    private void saveHighScore() {
+        try {
+            Files.writeString(HIGH_SCORE_FILE, Integer.toString(highScore));
+        } catch (IOException ex) {
+            System.err.println("Could not save high score: " + ex.getMessage());
+        }
+    }
+
+    private void restartGame() {
+        score = 0;
+        lives = 3;
+        gameOver = false;
+        won = false;
+        paused = false;
+        started = true;
+        leftHeld = false;
+        rightHeld = false;
+        paddle = new Paddle(WIDTH, HEIGHT);
+        resetBall();
+        createBricks();
+        if (timer != null) timer.start();
+        repaint();
     }
 
     // ================================================================
@@ -327,6 +384,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
             g.setFont(new Font("Monospaced", Font.BOLD, 18));
             g.drawString("High Score: " + highScore, 12, 30);
             g.drawString("Press Enter to Start", 12, 60);
+            drawSettings(g, 100);
             return;
         }
         if(paused){
@@ -335,6 +393,8 @@ public class Game extends JPanel implements ActionListener, KeyListener {
             g.setFont(new Font("Monospaced", Font.BOLD, 18));
             g.drawString("High Score: " + highScore, 12, 30);
             g.drawString("Game Paused. Press P to Resume", 12, 60);
+            g.drawString("Press R to Restart Game", 12, 85);
+            drawSettings(g, 125);
             return;
         }
 
@@ -368,6 +428,13 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         g.drawString("Lives: " + lives, WIDTH - 110, 25);
     }
 
+    private void drawSettings(Graphics g, int y) {
+        g.drawString((menuSelection == 0 ? "> " : "  ") + "Difficulty: "
+                + new String[] {"Easy", "Medium", "Hard"}[difficulty], 12, y);
+        g.drawString((menuSelection == 1 ? "> " : "  ") + "Ball speed: " + ballSpeed, 12, y + 30);
+        g.drawString("Up/Down: select   Left/Right: adjust", 12, y + 65);
+    }
+
     /**
      * Draws the centered win or loss message with the final score.
      *
@@ -381,6 +448,8 @@ public class Game extends JPanel implements ActionListener, KeyListener {
 
         g.setFont(new Font("SansSerif", Font.PLAIN, 22));
         g.drawString("Final Score: " + score, WIDTH / 2 - 90, HEIGHT / 2 + 20);
+        g.setFont(new Font("SansSerif", Font.PLAIN, 18));
+        g.drawString("Press Enter to Play Again", WIDTH / 2 - 115, HEIGHT / 2 + 55);
     }
 
     // ================================================================
@@ -395,6 +464,29 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     @Override
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
+        if (!started || paused) {
+            if (code == KeyEvent.VK_UP || code == KeyEvent.VK_DOWN) {
+                menuSelection = 1 - menuSelection;
+                repaint();
+                return;
+            }
+            if (code == KeyEvent.VK_LEFT || code == KeyEvent.VK_RIGHT) {
+                int change = code == KeyEvent.VK_RIGHT ? 1 : -1;
+                if (menuSelection == 0) difficulty = Math.max(0, Math.min(2, difficulty + change));
+                else ballSpeed = Math.max(2, Math.min(8, ballSpeed + change));
+                if (ball != null && !started) resetBall();
+                repaint();
+                return;
+            }
+        }
+        if (code == KeyEvent.VK_ENTER && gameOver) {
+            restartGame();
+            return;
+        }
+        if (code == KeyEvent.VK_R && started && !gameOver) {
+            restartGame();
+            return;
+        }
         if (code == KeyEvent.VK_LEFT || code == KeyEvent.VK_A) {
             leftHeld = true;
         }
@@ -403,6 +495,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         }
         if (code == KeyEvent.VK_ENTER) {
             //enter pressed, start game
+            if (!started) playSound("blipSelect.wav");
             started = true;
         }
 
