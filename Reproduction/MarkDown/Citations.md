@@ -10,13 +10,14 @@
 AI Usage:
 Shell command to run the game. Makes it easier to run and compile, and keeps our codebase organized.
 
+
 **Will**
 **Features Implemented**
 put what you did here
 
 Alexander
 **Features Implemented**
-1. [n] Progression of Difficulties
+1. [y] Progression of Difficulties
 2. [n] Power-ups
 
 

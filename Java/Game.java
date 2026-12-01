@@ -42,7 +42,9 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     private Ball ball;
     /** The wall of bricks as a 2D array (null entries mean "no brick here"). */
     private Brick[][] bricks;
-
+   /** The power-ups in the game. */
+    private PowerUp[] PowerUps;
+   
     // ----- Game state -----
     /** The main game-loop timer. */
     private Timer timer;
@@ -58,6 +60,8 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     private boolean gameOver;
     /** True if the player won (all bricks cleared). */
     private boolean won;
+    /** Dev Tool force win, Commented Out for Submission
+    private boolean forceWin = false; //cheat code to force win */
 
     private boolean started = false;
     private boolean paused = false;
@@ -123,6 +127,9 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                 bricks[r][c] = new Brick(bx, by, rowPoints[r], rowColors[r], hits);
             }
         }
+    
+    
+    this.PowerUps = new PowerUp[5]; // initiates the array // fixed issue that was crashing the game
     }
 
     // ================================================================
@@ -155,7 +162,12 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         if (rightHeld) {
             paddle.moveRight();
         }
-
+        // Makes Power Ups fall down screen
+        for (PowerUp powerUp : PowerUps) { // cycles through the array
+            if (powerUp != null) { // if they exist
+                powerUp.descent(); // calls descent to make them fall
+            }
+        }
         ball.update();
         checkWallCollisions();
         checkPaddleCollision();
@@ -210,8 +222,40 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         // TODO: bounce the ball off the paddle
         if(ball.getBounds().intersects(paddle.getBounds()) && ball.getDy() > 0){
             ball.bounceY();
+        } 
+    //Adds powerup collision
+        for (int i = 0; i < PowerUps.length; i++) { // cycles array
+            if (PowerUps[i] != null && PowerUps[i].getCollision().intersects(paddle.getBounds())){ // checks the powerup for collsion with paddle, line above from ball check as baseline
+                Color color = PowerUps[i].getColor(); // color finder, the colors do different things
+            if (color.equals(Color.GREEN)) { // GREEN 
+               if (lives < 5) // Caps Lives at 5, as to not make the game too easy
+                lives++; // Extra Life
+            } 
+            else if (color.equals(Color.BLUE)) { //Blue DOESNT WORK YET JUST DISAPPEARS
+                // Bonus Ball
+                // Spawns a new ball as if resetting, will be blue instead of white, and not subtract from lives if it goes off screen
+            } 
+            else if (color.equals(Color.RED)) { //RED DOESNT WORK YET JUST DISAPPEARS
+                // Will make paddle wider for a short period of game time
+            } 
+            else if (color.equals(Color.YELLOW)) { // YELLOW DOESNT WORK YET JUST DISAPPEARS
+                // Will drop ball speed for a short period of game time
+            }
+            PowerUps[i] = null; // Removes powerup from array after collection
+         }
+        }
+    
+
+
+     //If the powerups go off screen they despawn
+     for (int i = 0; i < PowerUps.length; i++){
+        if(PowerUps[i] != null){
+            if(PowerUps[i].getUpy() > HEIGHT){
+                PowerUps[i] = null;
+            }
         }
     }
+}
 
     /**
      * Checks the ball against every brick in the 2D array. The first live brick
@@ -240,6 +284,15 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                         // Award points once, when the brick is destroyed.
                         if (brick.isDestroyed()) {
                             score += brick.getPoints();
+                            PowerUp spawned = brick.spawnPowerUp(); // Spawn a power-up when the brick is destroyed
+                            if (spawned != null) { // Check if a power-up was spawned
+                                for (int k = 0; k < PowerUps.length; k++) { // cycles through array
+                                    if (PowerUps[k] == null) { // Find the first empty slot
+                                        PowerUps[k] = spawned; // Add the spawned power-up to the array
+                                        break;
+                                    }
+                                }
+                        }
                         }
                         if (ball.getDy() < 0) {
                             ball.setY(brick.getBounds().y + Brick.HEIGHT);
@@ -271,6 +324,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
      */
     private void checkWinCondition() {
         // TODO: if no live bricks remain, win the game
+      // if(!forceWin){ //Check For Dev Tool Force Win, Used to Test Win Condition, Commented Out for Submission
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < COLS; j++) {
                 Brick brick = bricks[i][j];
@@ -280,10 +334,19 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                 }
             }
         }
-    won = true;
-        endGame();
+       //} // See above comment
+    
+    won = true;     //  Removed End Game, Creates new Bricks, Adds 300 points for clearing Screen, Increases Ball Speed up to max 8
+       score += 300;
+       if(ballSpeed < 8){
+        ballSpeed++;
+       }
+       resetBall();
+       createBricks();
+       // forceWin = false; //Reset for Dev Tool Force Win, Used to Test Win Condition, Commented Out for Submission
     }
 
+    
     /**
      * Handles the ball falling below the bottom of the screen: the player loses
      * a life. When no lives remain, the game ends as a LOSS.
@@ -410,6 +473,14 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         paddle.draw(g);
         ball.draw(g);
         drawHud(g);
+     
+        if (PowerUps != null) { // do they exist? // kept crashing before adding
+        for(int i = 0; i < PowerUps.length; i++){ // Draw power-ups if they exist
+            if(PowerUps[i] != null){ // this ones just for saftey
+                PowerUps[i].draw(g); // calls draw from PowerUp.java basline was ball.java
+         }
+        }
+    }
 
         if (gameOver) {
             drawGameOver(g);
@@ -502,8 +573,16 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         if (code == KeyEvent.VK_P) {
             //pause key pressed, pause game
             paused = !paused;
+        } 
+    
+        /* if (code == KeyEvent.VK_I) {
+            //Dev Tool force win, Remove Before Submission, copied from above code, thx Jon
+            forceWin = true; // sets the check that makes the game act like you finished the screen
         }
+            */
     }
+    
+    
 
     /**
      * Clears movement flags when a key is released.
@@ -531,3 +610,4 @@ public class Game extends JPanel implements ActionListener, KeyListener {
         // Not used.
     }
 }
+

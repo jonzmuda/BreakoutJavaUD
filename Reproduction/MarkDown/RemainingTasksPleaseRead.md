@@ -8,10 +8,10 @@ javac -d Class Java/*.java
 **What's left as of 11/30**
 1) Complete Read Me Formatted Properly. Use Citation.MD as ReadME Rough draft. 
 
-2) Progression of difficulties. If you start level 1, you should progress to level 2 once you've beaten the game.
-3) Implementing Power Ups
-4) Add a cool background soundtrack loop.
-5) Bug testing
+2) Progression of difficulties. If you start level 1, you should progress to level 2 once you've beaten the game. // Alex: Did This, If one of you could Review and confirm with me I would appreciate it, I'm a bit overwhelmed and want to make sure its up to the level yall are looking for
+3) Implementing Power Ups //They Spawn, fall and are collected, at the moment only greens have an effect, Potential Sound effects on colection idk how those work tho
+4) Add a cool background soundtrack loop. // no idea how to work with sfx but can do this is someone shows me
+5) Bug testing //Alex: Potential Bug With Difficulty not changing intially, seems to work from Pause Menu, not from startup easy is leading to 2 different block healths
 
 6) IMPORTANT - Need to be adding Java Docs to each class, each method. 
 

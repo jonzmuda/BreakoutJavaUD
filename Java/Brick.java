@@ -95,4 +95,20 @@ public class Brick {
             destroyed = true;
         }
     }
-}
+
+      public PowerUp spawnPowerUp() { 
+        if(destroyed == true){ // Is brick broken 
+            if(Math.random() < 1.0){ // Chance to spawn powerup, Currently 100%
+               Color[] powerUpColors = {Color.GREEN, Color.BLUE, Color.RED, Color.YELLOW}; // List of Colors
+              Color colorChoice = powerUpColors[(int)(Math.random() * powerUpColors.length)]; // Randomly chooses Color
+                return new PowerUp(x + WIDTH / 2 - PowerUp.DIAMETER / 2, y + HEIGHT, 2, colorChoice); // Makes new PowerUp // line 106 of Game.Java as baseline
+            }
+            
+            }
+        
+        return null; // No powerup spawned
+      }
+    }
+    
+
+   

@@ -6,7 +6,7 @@ CPS 150 - Introduction to Programming
 TEAM MEMBERS:
   1. Jon Zmuda - zmudaj1@udayton.edu
   2. Will Hughes - hughesw4@udayton.edu
-  3. [Name] - [email]
+  3. Alex Livingston - livingstona4@udayton.edu
 
 --------------------------------------------
 ENHANCED FEATURES IMPLEMENTED:
@@ -14,12 +14,12 @@ ENHANCED FEATURES IMPLEMENTED:
 |---|---|---|
 To Do
 
-|**E2**|Increasing Difficulty|The ball speeds up as fewer bricks remain, or with each<br>cleared level.|
 |**E3**|Power-Ups|Occasional drops (wider paddle, extra ball, slow ball, extra<br>life)that thepaddle can catch.|
 |**E9**|Multiple Levels|After clearing one brick wall, a new (harder) layout loads<br>instead of endingthegame.|
 Done
 
 |**E1**|Multiple Brick Types|Different rows of bricks have different point values and/or<br>colors.|
+|**E2**|Increasing Difficulty|The ball speeds up as fewer bricks remain, or with each<br>cleared level.|
 |**E4**|Sound Effects|Basic sound plays on brick hit, paddle bounce, life lost, or<br>game over.|
 |**E5**|Start Screen|A title/start screen is displayed before thegame begins.|
 |**E6**|Pause Functionality|i<br>The player can pause and resume the game with a key<br>press.|
@@ -32,7 +32,7 @@ CONTRIBUTIONS:
 
 Jon Zmuda: 
    1) Keyboard input. Press a, d to move left and right. Press p to pause, r to restart, enter to resume. a, and d to select settings in start menu / pause menu.
-   2) Ball collision with Paddle and wall. Paddle is kept within screen bounds. Ball reverses belocity when it hits wall or paddle
+   2) Ball collision with Paddle and wall. Paddle is kept within screen bounds. Ball reverses velocity when it hits wall or paddle
    3) Sound effects. Added hit SFX and menu SFX.
    4) Pause / Start Menu. Added menus to the game. The game loop stops updating gameplay
    5) High score persistence. Loads save file on start. When a new high score is saved, it records it to a fi
@@ -46,6 +46,13 @@ Will:
    3) HUD
    4) game-over screen
    5) README.
+
+
+ Alex: 
+   1) Difficulty Scaling and Force Win Dev Tool *Ball Speeds up to Max 8 with each finished Screen* *Dev Tool //Currently Disabled// Was used to test*
+   2) PowerUp Spawning, *Random Chance on brick break*, Color Assignment *Also Random between 4 colors*, //Working on Paddle Collison
+   
+
 
 
 --------------------------------------------
