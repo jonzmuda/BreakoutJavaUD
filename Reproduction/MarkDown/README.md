@@ -40,12 +40,11 @@ Jon Zmuda:
    7) Started Repo, organized group workload. 
 
 
-Will: 
-   1) Implemented brick collisions
-   2) win/lose conditions 
-   3) HUD
-   4) game-over screen
-   5) README.
+Will:
+   1) brick collision detection, including multi-hit brick functionality, proper collision responses, and scoring when bricks are destroyed. 
+   2) Increasing Difficulty, making the ball speed up by 10% for every five bricks destroyed.
+   3) Game restart functionality, allowing players to press Enter to restart after winning or losing, resetting the bricks, score, lives, and ball speed. 
+   4) Updated and maintained the README documentation, including enhanced features, individual contributions, and known bugs.
 
 
  Alex: 

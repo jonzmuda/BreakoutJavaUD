@@ -29,7 +29,7 @@ public class Game extends JPanel implements ActionListener, KeyListener {
     /** Number of brick columns. */
     private static final int COLS = 10;
     /** Left/right margin before the first/last brick column. */
-    private static final int GRID_MARGIN_X = 10;
+    private static final int GRID_MARGIN_X = 6;
     /** Top margin before the first brick row. */
     private static final int GRID_MARGIN_Y = 60;
     /** Horizontal gap between bricks. */

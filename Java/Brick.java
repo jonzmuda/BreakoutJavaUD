@@ -14,7 +14,7 @@ import java.awt.Rectangle;
  */
 public class Brick {
 
-    public static final int WIDTH = 58;
+    public static final int WIDTH = 57;
     public static final int HEIGHT = 20;
 
     private final int x;
