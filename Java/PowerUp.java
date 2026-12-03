@@ -2,11 +2,17 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 
-/* Power-Ups in game, they fall from broken bricks with a random chance, as described in spawnPowerUp, they can be collected by the player using the paddle, if they reach the bottom of the screen
+/**
+ *  Power-Ups in game, they fall from broken bricks with a random chance, as described in spawnPowerUp, they can be collected by the player using the paddle, if they reach the bottom of the screen
 they are removed
 Current Power-Ups: Extra Life, Bonus Ball, Expand Paddle, Slow Speed        
 Type Will be tied to color of powerup  Green, Blue, Red, Yellow Respectively
 Much of this is modeled afther Ball.Java
+ * @author aLivingston
+ * @see Game
+ * @see Brick
+ * @see Paddle
+ * @version 1.0
 */
 public class PowerUp {
     /** Diameter of the power-up in pixels. */

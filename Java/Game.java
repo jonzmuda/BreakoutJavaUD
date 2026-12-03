@@ -15,6 +15,20 @@ import javax.sound.sampled.Clip;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
+
+/**
+
+Main handler of game logic
+collision, scoring, lives, input, rendering, all managed
+power ups, difficulity
+
+@see Ball
+@see Paddle
+@see Brick
+@see PowerUp
+@version 1.0
+ */
+
 public class Game extends JPanel implements ActionListener, KeyListener {
 
     // ----- Screen / layout constants -----

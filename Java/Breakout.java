@@ -7,6 +7,13 @@ import javax.swing.JFrame;
  Compile AND Run
  ./Java/Breakout
  */
+
+
+/**
+entry point for game to run.
+ * @see Game
+ * @version 1.0
+* */
 public class Breakout {
 
     /**

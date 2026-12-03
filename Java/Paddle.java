@@ -10,6 +10,10 @@ import java.awt.Rectangle;
  * player ship.</p>
  *
  * Key Concepts Used: classes/objects, variables, branching.
+ *  @see Game
+ *  @see Ball
+ *  @see PowerUp
+ *  @version 1.0
  */
 public class Paddle {
 

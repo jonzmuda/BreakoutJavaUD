@@ -11,6 +11,10 @@ import java.awt.Rectangle;
  * checks.</p>
  *
  * Key Concepts Used: classes/objects, variables.
+ *  @see Game
+ *  @see Ball
+ *  @see PowerUp
+ *  @version 1.0
  */
 public class Brick {
 

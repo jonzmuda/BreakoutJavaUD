@@ -8,6 +8,9 @@ import java.awt.Rectangle;
  * the paddle, and bricks.
  *
  * Key Concepts Used: classes/objects, variables, branching.
+ *  @see Game
+ *  @see Paddle
+ *  @see Brick
  */
 public class Ball {
 
