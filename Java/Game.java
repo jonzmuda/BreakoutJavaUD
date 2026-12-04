@@ -136,8 +136,24 @@ public class Game extends JPanel implements ActionListener, KeyListener {
             for (int c = 0; c < COLS; c++) {
                 int bx = GRID_MARGIN_X + c * cellWidth;
                 int by = GRID_MARGIN_Y + r * (Brick.HEIGHT + GAP);
-                int hits = 1 + difficulty;
-                if (r < 2) hits++;
+                /**Difficulty Levels: Added three difficulty settings that control how many hits bricks can take before breaking.
+                 - Easy: All bricks break in 1 hit.
+                 - Medium: Bottom 3 rows take 1 hit, top 2 rows take 2 hits.
+                 - Hard: Bottom 3 rows take 2 hits, top 2 rows take 3 hits.
+                 **/
+                int hits = 1;
+
+                if (difficulty == 1 && r < 2) {
+                    hits = 2;
+                }
+
+                if (difficulty == 2) {
+                    hits = 2;
+
+                    if (r < 2) {
+                        hits = 3;
+                    }
+                }
                 bricks[r][c] = new Brick(bx, by, rowPoints[r], rowColors[r], hits);
             }
         }
@@ -298,7 +314,11 @@ public class Game extends JPanel implements ActionListener, KeyListener {
                         // Award points once, when the brick is destroyed.
                         if (brick.isDestroyed()) {
                             score += brick.getPoints();
-                            PowerUp spawned = brick.spawnPowerUp(); // Spawn a power-up when the brick is destroyed
+                            PowerUp spawned = null;
+
+                            if (Math.random() < 0.40) {
+                                spawned = brick.spawnPowerUp();
+                            }// Spawn a power-up when the brick is destroyed
                             if (spawned != null) { // Check if a power-up was spawned
                                 for (int k = 0; k < PowerUps.length; k++) { // cycles through array
                                     if (PowerUps[k] == null) { // Find the first empty slot

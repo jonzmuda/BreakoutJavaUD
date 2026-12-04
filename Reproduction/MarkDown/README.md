@@ -56,9 +56,8 @@ Will:
 
 --------------------------------------------
 KNOWN BUGS:
-  - [Describe any bugs you are aware of but could not fix]
-  - [e.g., "Occasionally the ball can clip the corner of a
-     brick and bounce in an unexpected direction."]
+  -Repetitive Ball Movement: The ball may become trapped in a repeating loop when no bricks are hit, causing it to follow the same path indefinitely. 
+  -Brick Collision Detection: The game does not distinguish between horizontal and vertical brick collisions. As a result, the ball may bounce vertically even when striking the side of a brick.
 
 --------------------------------------------
 COMPILATION & RUNNING:
